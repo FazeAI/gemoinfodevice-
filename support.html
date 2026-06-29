@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supporto Ufficiale | Winhance & OptimizerX</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-secondary: #f8fafc;
+            --text-title: #0f172a;
+            --text-body: #475569;
+            --border-light: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --accent-blue: #2563eb;
+            --accent-light: #eff6ff;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-secondary);
+            color: var(--text-body);
+            line-height: 1.7;
+        }
+
+        /* NAVBAR CLEAN (Stesso stile dell'index) */
+        .nav-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        /* HERO SUPPORT SECTION */
+        .hero {
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-title);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* BARRA DI RICERCA PULITA */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .search-container input {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid var(--border-light);
+            color: var(--text-title);
+            padding: 18px 20px 18px 55px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-container input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* GRID CATEGORIE */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            text-align: left;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .category-card i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-title);
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-view {
+            background: var(--bg-main);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-light);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-view:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-blue);
+        }
+
+        /* SEZIONE ARTICOLI (ACCORDION) DETTAGLIATA */
+        .articles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .articles-header h2 {
+            font-size: 1.6rem;
+            color: var(--text-title);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #94a3b8;
+            background: var(--bg-main);
+            border: 2px dashed var(--border-light);
+            border-radius: var(--radius);
+        }
+
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .article-module {
+            background: var(--bg-main);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            display: none; 
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .article-module:hover {
+            border-color: var(--border-hover);
+        }
+
+        .module-header {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            background: var(--bg-main);
+        }
+
+        .module-header h4 {
+            font-size: 1.15rem;
+            color: var(--text-title);
+            font-weight: 600;
+        }
+
+        .chevron {
+            color: #94a3b8;
+            transition: transform 0.3s ease;
+        }
+
+        /* Contenuto espandibile molto dettagliato */
+        .module-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            background: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .module-content h5 {
+            color: var(--text-title);
+            font-size: 1.05rem;
+            margin: 15px 0 8px 0;
+        }
+
+        .module-content p {
+            margin-bottom: 15px;
+        }
+
+        .module-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .module-content li {
+            margin-bottom: 8px;
+        }
+
+        .module-content code {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            padding: 3px 8px;
+            border-radius: 6px;
+            color: var(--accent-blue);
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .alert-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+            color: #92400e;
+        }
+
+        .article-module.open {
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .article-module.open .chevron {
+            transform: rotate(180deg);
+            color: var(--accent-blue);
+        }
+
+        .article-module.open .module-content {
+            max-height: 1200px; /* Aumentato per testi lunghi */
+            padding: 0 25px 25px 25px;
+            border-top: 1px solid var(--border-light);
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="nav-header">
+        <a href="index.html" class="nav-brand">
+            <img src="gemo.png" alt="Winhance Logo">
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Download</a>
+            <a href="support.html" class="active">Supporto</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <h1>Centro di Supporto Tecnico</h1>
+        <p>Documentazione dettagliata, guide all'ottimizzazione e risoluzione avanzata dei problemi per l'ecosistema Winhance.</p>
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Cerca codici errore, guide FPS o configurazioni...">
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- CARDS CATEGORIE -->
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-download"></i>
+                </div>
+                <h3>Installazione & Setup</h3>
+                <p>Configurazione iniziale, requisiti hardware (RAM/SSD) e permessi di amministrazione su Windows.</p>
+                <button class="btn-view" onclick="filtraArticoli('installazione')">Visualizza Documentazione</button>
+            </div>
+            <div class="category-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3>Tuning & Prestazioni</h3>
+                <p>Ottimizzazione per processori AMD/Intel, settaggi Unreal Engine, frame rate in Fortnite e gestione risorse.</p>
+                <button class="btn-view" onclick="filtraArticoli('prestazioni')">Visualizza Documentazione</button>
+            </div>
+            <div class="category-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>Debug & Errori</h3>
+                <p>Risoluzione errori di Windows Update (es. 0x800705b9), conflitti con Anti-Cheat (Vanguard) e hardware USB.</p>
+                <button class="btn-view" onclick="filtraArticoli('errori')">Visualizza Documentazione</button>
+            </div>
+        </div>
+
+        <!-- SEZIONE ARTICOLI DINAMICA -->
+        <section id="area-articoli">
+            <div class="articles-header">
+                <h2 id="titolo-sezione">Seleziona un argomento</h2>
+                <button class="btn-view" style="width: auto; display: none;" id="btn-reset" onclick="filtraArticoli('tutti')">
+                    <i class="fa-solid fa-rotate-left"></i> Resetta Filtri
+                </button>
+            </div>
+
+            <!-- Messaggio di default -->
+            <div id="stato-vuoto" class="empty-state">
+                <i class="fa-solid fa-book-open" style="font-size: 3rem; margin-bottom: 20px; color: #cbd5e1;"></i>
+                <p>Clicca su una delle categorie qui sopra per caricare la documentazione tecnica dettagliata.</p>
+            </div>
+
+            <!-- LISTA ARTICOLI -->
+            <div class="articles-list">
+
+                <!-- INSTALLAZIONE -->
+                <div class="article-module" data-cat="installazione">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Privilegi di Amministrazione e Falsi Positivi Antivirus</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <h5>Perché OptimizerX richiede l'UAC?</h5>
+                        <p>Il software modifica chiavi di registro profonde (RegEdit) e sospende servizi di Windows Telemetry. Senza i privilegi di amministratore, le ottimizzazioni non verranno applicate correttamente.</p>
+                        <h5>Aggiungere l'eccezione a Windows Defender:</h5>
+                        <p>Essendo uno strumento di sistema che inietta comandi per migliorare le prestazioni, Windows Defender potrebbe segnalarlo come "Programma potenzialmente indesiderato (PUP)".</p>
+                        <ul>
+                            <li>Apri <b>Sicurezza di Windows</b> > <b>Protezione da virus e minacce</b>.</li>
+                            <li>Clicca su <b>Gestisci impostazioni</b> e scorri fino a <b>Esclusioni</b>.</li>
+                            <li>Clicca su <b>Aggiungi o rimuovi esclusioni</b> > <b>Aggiungi un'esclusione</b> > <b>Cartella</b>.</li>
+                            <li>Seleziona la cartella dove hai estratto Winhance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="article-module" data-cat="installazione">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Gestione memoria: Setup con 8GB di RAM e SSD</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>Se hai effettuato un upgrade hardware passando da 4GB a 8GB di RAM e inserendo un'unità a stato solido (SSD), OptimizerX può massimizzare questa configurazione gestendo il File di Paging.</p>
+                        <h5>Configurazione consigliata:</h5>
+                        <ul>
+                            <li>Avvia Winhance e naviga nella sezione <b>System Tweaks</b>.</li>
+                            <li>Alla voce <i>Pagefile Optimization</i>, seleziona l'opzione "Dynamic SSD Allocation". Questo impedirà al sistema di scrivere costantemente sull'SSD durante sessioni di gioco pesanti, allungando la vita del disco e riducendo gli scatti (stutters).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PRESTAZIONI -->
+                <div class="article-module" data-cat="prestazioni">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Ottimizzazione specifica per architetture AMD (es. Ryzen 7 5825U)</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>Per gli utenti che utilizzano processori moderni come l'<b>AMD Ryzen 7 5825U</b> (con Radeon Graphics integrata), Winhance include profili energetici e di allocazione core specifici, di gran lunga superiori rispetto all'ottimizzazione base per i vecchi processori Intel.</p>
+                        <h5>Passaggi per il Tuning AMD:</h5>
+                        <ul>
+                            <li><b>Core Parking:</b> Disabilita il Core Parking tramite Winhance per assicurarti che tutti e 16 i thread del Ryzen siano pronti durante i picchi di carico (es. durante le build in Fortnite).</li>
+                            <li><b>VRAM Allocation:</b> Se usi la GPU integrata Radeon, assicurati dal BIOS che siano allocati almeno 2GB di RAM condivisa, poi usa la funzione "Clear Standby List" di Winhance ogni 10 minuti.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="article-module" data-cat="prestazioni">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Setup avanzato per Fortnite (Unreal Engine 5) e Creator Portal</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>Fortnite utilizza l'Unreal Engine 5, un motore grafico estremamente pesante lato CPU e streaming delle texture. Per chi lavora anche con il <b>Fortnite Creative</b> (creazione mappe), la stabilità è vitale.</p>
+                        <h5>Impostazioni in gioco consigliate:</h5>
+                        <ul>
+                            <li>Impostare le API di rendering su <b>Modalità Prestazioni (Performance Mode)</b>.</li>
+                            <li>Usare la funzione di Winhance "Disable Fullscreen Optimizations" forzando l'eseguibile <code>FortniteClient-Win64-Shipping.exe</code>.</li>
+                        </ul>
+                        <div class="alert-box">
+                            <b>Nota per Sviluppatori/Creator:</b> Se stai accumulando i "7 giorni di attività negli ultimi 30 giorni" per mantenere l'idoneità al programma Creator, assicurati di non eseguire script di pulizia cache aggressivi (come il Wipe dell'Epic Games Launcher Data) mentre il software Winhance è in esecuzione, per non invalidare le sessioni di login.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ERRORI -->
+                <div class="article-module" data-cat="errori">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Risoluzione Errore 0x800705b9 (Corruzione Windows Update)</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>L'errore <b>0x800705b9</b> si verifica spesso durante i tentativi di aggiornamento di sistema (specialmente su build Windows 11 Insider Preview) a causa di file XML o pacchetti di sistema danneggiati, che impediscono anche a Winhance di operare correttamente.</p>
+                        <h5>Procedura di riparazione manuale:</h5>
+                        <p>Apri il <b>Prompt dei Comandi</b> come Amministratore (cerca CMD nello Start, tasto destro -> Esegui come amministratore) e digita esattamente questi comandi, premendo Invio dopo ciascuno:</p>
+                        <code>DISM /Online /Cleanup-Image /RestoreHealth</code>
+                        <p>Attendi il 100%. Subito dopo esegui:</p>
+                        <code>sfc /scannow</code>
+                        <p>Se il problema persiste con aggiornamenti specifici (es. KB5094126), ti consigliamo di mettere in pausa gli aggiornamenti di Windows per 7 giorni tramite le impostazioni, e usare il tool integrato "Windows Update Reset" presente in Winhance.</p>
+                    </div>
+                </div>
+
+                <div class="article-module" data-cat="errori">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Riot Vanguard (Valorant) e conflitti di sistema</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>L'anticheat di Valorant (Riot Vanguard - <i>vgc.exe</i>) opera a livello di kernel (Ring 0). L'applicazione di modifiche estreme al registro di Windows tramite OptimizerX mentre Vanguard è in esecuzione può causare l'errore VAN9001 o VAN1067, oppure portare a schermate blu.</p>
+                        <h5>Come evitare il conflitto:</h5>
+                        <ul>
+                            <li>Esegui il tuning del sistema <b>prima</b> di avviare il Riot Client.</li>
+                            <li>Non utilizzare la funzione "Sospendi processi in background" di Winhance sul servizio <code>vgc</code>, altrimenti il gioco andrà in crash immediatamente.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="article-module" data-cat="errori">
+                    <div class="module-header" onclick="apriModulo(this)">
+                        <h4>Malfunzionamento periferiche (Volanti USB e Cambi)</h4>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="module-content">
+                        <p>Alcuni utenti segnalano che, dopo aver ottimizzato le porte USB per ridurre l'input lag, periferiche di simulazione complesse (es. volante Logitech G29 funzionante, ma con <b>cambio ad H esterno (shifter) non riconosciuto</b>) smettono di comunicare correttamente.</p>
+                        <h5>Risoluzione del problema USB Polling:</h5>
+                        <p>Questo avviene perché il "USB Selective Suspend" disattiva i dispositivi con basso assorbimento energetico come gli shifter esterni.</p>
+                        <ul>
+                            <li>Apri Winhance > <b>Hardware Tweaks</b>.</li>
+                            <li>Assicurati che "USB Power Saving" sia su <b>Disabled</b>.</li>
+                            <li>Disconnetti la pedaliera o il cambio dal corpo del volante, riavvia il PC e ricollega tutto per forzare la ricalibrazione hardware.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function filtraArticoli(categoria) {
+            document.getElementById('stato-vuoto').style.display = 'none';
+            document.getElementById('btn-reset').style.display = categoria === 'tutti' ? 'none' : 'block';
+
+            const titoli = {
+                'installazione': 'Installazione & Setup',
+                'prestazioni': 'Tuning & Prestazioni',
+                'errori': 'Debug & Risoluzione Errori',
+                'tutti': 'Tutta la Documentazione'
+            };
+            document.getElementById('titolo-sezione').innerHTML = titoli[categoria];
+
+            const articoli = document.querySelectorAll('.article-module');
+            articoli.forEach(art => {
+                art.classList.remove('open'); 
+                
+                if (art.getAttribute('data-cat') === categoria || categoria === 'tutti') {
+                    art.style.display = 'block';
+                    art.style.animation = 'fadeIn 0.5s ease forwards';
+                } else {
+                    art.style.display = 'none';
+                }
+            });
+
+            document.getElementById('area-articoli').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function apriModulo(elemento) {
+            const modulo = elemento.parentElement;
+            
+            document.querySelectorAll('.article-module').forEach(altroModulo => {
+                if (altroModulo !== modulo) {
+                    altroModulo.classList.remove('open');
+                }
+            });
+
+            modulo.classList.toggle('open');
+        }
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
